@@ -449,9 +449,13 @@ section {
 }
 
 .words {
-  font: 700 clamp(22px,2.3vw,34px)/1.32 var(--sans);
+  font: 700 clamp(17px,1.45vw,22px)/1.45 var(--sans);
   letter-spacing: -.025em;
-  max-width: 34em;
+  max-width: 52em;
+}
+
+.words p + p {
+  margin-top: 18px;
 }
 
 .js .words span {
@@ -1578,7 +1582,10 @@ pre {
 <section class="about light" id="about" data-theme="light">
   <div class="wrap">
     <h2 class="rv">About Me</h2>
-    <p class="words" id="words">I am a first-year Mechanical Engineering student in the Honors Program at the University of Connecticut. Having earned 60+ credits through high school dual enrollment programs, I started with sophomore academic standing, and my coursework so far includes Physics I, Calculus II, Computing, and Design Labs. Since arriving, I have had the opportunity to participate in several organizations, including Formula SAE and the American Society of Mechanical Engineers (ASME). I was initially drawn to mechanical engineering because I wanted to better understand the complex systems I interact with every day and, hopefully, innovate them in ways that improve the human condition. I am actively seeking research and internship opportunities, particularly related to aerospace, manufacturing, and medical technologies.</p>
+    <div class="words" id="words">
+      <p>I am a first-year Mechanical Engineering student in the Honors Program at the University of Connecticut. Having earned 60+ credits through high school dual enrollment programs, I started with sophomore academic standing, and my coursework so far includes Physics I, Calculus II, Computing, and Design Labs. Since arriving, I have had the opportunity to participate in several organizations, including Formula SAE and the American Society of Mechanical Engineers (ASME).</p>
+      <p>I was initially drawn to mechanical engineering because I wanted to better understand the complex systems I interact with every day and, hopefully, innovate them in ways that improve the human condition. I am actively seeking research and internship opportunities, particularly related to aerospace, manufacturing, and medical technologies.</p>
+    </div>
     <div class="resume-box" aria-label="Résumé">
       <div class="resume-meta">
         <div class="resume-top">
@@ -2122,11 +2129,15 @@ const aboutWords = $('#words');
 const navBar = $('#nav');
 const themedSections = $$('[data-theme]');
 
-aboutWords.innerHTML = aboutWords.textContent.trim()
-  .split(/\s+/)
-  .map(word => `<span>${word}</span>`)
-  .join(' ');
-const wordSpans = $$('span', aboutWords);
+const wordParagraphs = $$('p', aboutWords);
+const wordSpans = [];
+wordParagraphs.forEach(p => {
+  p.innerHTML = p.textContent.trim()
+    .split(/\s+/)
+    .map(word => `<span>${word}</span>`)
+    .join(' ');
+  wordSpans.push(...$$('span', p));
+});
 
 function updateScrollState(){
   const y = scrollY;
